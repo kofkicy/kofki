@@ -44,15 +44,10 @@
 <section id="designs">
   <div class="wrap">
     <h2>Our designs</h2>
-    <p class="sub">Pieces from our own range. Available ones are ready to ship, and older designs can be made again on request. Need something different? We also build to your spec.</p>
-    <div class="legend"><span class="status s-yes">Available: ready to ship</span><span class="status s-req">Upon request: made again to order</span><span class="status s-no">Unavailable: not being made right now</span></div>
-    <div class="grid">
-      <article class="card"><img src="images/knives/petra-gyro.jpg" alt="8 inch gyuto with black carbon fiber handle" loading="lazy"><h3>Gyuto</h3><div class="status s-req">Upon request</div><p>8" chef’s knife, AEB-L, black carbon fiber</p><p class="price">From €420</p><a class="ask" href="#contact" data-topic="Buy a design" data-item="Gyuto">Ask about this design</a></article>
-      <article class="card"><img src="images/knives/akamas.jpg" alt="6 inch nakiri with marbled composite handle" loading="lazy"><h3>Nakiri</h3><div class="status s-req">Upon request</div><p>6" vegetable knife, AEB-L, marbled composite</p><p class="price">From €340</p><a class="ask" href="#contact" data-topic="Buy a design" data-item="Nakiri">Ask about this design</a></article>
-      <article class="card"><img src="images/knives/troodos-edc.jpg" alt="3 inch fixed blade with forged carbon fiber handle" loading="lazy"><h3>EDC</h3><div class="status s-req">Upon request</div><p>3" fixed blade, AEB-L, forged carbon fiber</p><p class="price">From €260</p><a class="ask" href="#contact" data-topic="Buy a design" data-item="EDC">Ask about this design</a></article>
-      <article class="card"><img src="images/knives/larnaka-santoku.jpg" alt="7 inch santoku with forged composite bolster" loading="lazy"><h3>Santoku</h3><div class="status s-req">Upon request</div><p>7" all-purpose knife, AEB-L, forged composite bolster</p><p class="price">From €380</p><a class="ask" href="#contact" data-topic="Buy a design" data-item="Santoku">Ask about this design</a></article>
-      <article class="card"><img src="images/knives/paphos-paring.jpg" alt="4 inch petty knife with black micarta handle" loading="lazy"><h3>Petty</h3><div class="status s-req">Upon request</div><p>4" paring knife, AEB-L, black micarta</p><p class="price">From €190</p><a class="ask" href="#contact" data-topic="Buy a design" data-item="Petty">Ask about this design</a></article>
-      <article class="card"><img src="images/knives/kyrenia-edc.jpg" alt="3.5 inch fixed blade with textured G10 handle" loading="lazy"><h3>Fixed blade</h3><div class="status s-req">Upon request</div><p>3.5" fixed blade, AEB-L, textured G10</p><p class="price">From €225</p><a class="ask" href="#contact" data-topic="Buy a design" data-item="Fixed blade">Ask about this design</a></article>
+    <p class="sub">Pieces from our own range, each one made by hand. Need something different? We also build to your spec.</p>
+    <div class="coming">
+      <h3>New batch in the workshop</h3>
+      <p>Four new knives with kydex sheaths and a small pair of EDC scissors are being made right now. Photos and details go up here as soon as they’re finished. Want first pick? <a href="#contact" data-topic="Buy a design" data-item="new batch">Ask to be notified</a>.</p>
     </div>
   </div>
 </section>
@@ -61,7 +56,7 @@
   <div class="wrap">
     <h2>Three ways to work with us</h2>
     <div class="paths">
-      <div class="path"><h3>Buy a design</h3><p>Browse our own range. Pieces marked Available are ready to ship, and older designs can be made again on request.Custom Designs are also accepted</p><a class="btn" href="#designs">See our designs</a></div>
+      <div class="path"><h3>Buy a design</h3><p>Browse our own range. Finished pieces are ready to ship, and older designs can be made again on request.</p><a class="btn" href="#designs">See our designs</a></div>
         <div class="path"><h3>Made to your spec</h3><p>Tell us how you’ll use it and we’ll design and build it with you: blade length, grind, steel and handle. We work only with top tier steels such as AEB-L, Böhler M390 Microclean, Vanax etc. Our handles can be shaped out of various locally sourced woods and composite materials.</p><a class="btn alt" href="#contact" data-topic="Custom order">Start a custom order</a></div>
       <div class="path"><h3>Heat treatment</h3><p>Steel, aluminium and titanium, for blades and engineering parts such as bolts, nuts and shafts.</p><a class="btn alt" href="heat-treatment.html">How it works</a></div>
     </div>
@@ -101,7 +96,7 @@
 const f=document.getElementById('f');
 const t=new URLSearchParams(location.search).get('topic');
 if(t)f.topic.value=t;
-document.querySelectorAll('[data-topic]').forEach(a=>a.addEventListener('click',()=>{f.topic.value=a.dataset.topic;f.message.value=a.dataset.item?'I’m interested in the '+a.dataset.item+'.':'';}));
+document.querySelectorAll('[data-topic]').forEach(a=>a.addEventListener('click',()=>{f.topic.value=a.dataset.topic;f.message.value=a.dataset.item==='new batch'?'Please let me know when the new batch is ready.':a.dataset.item?'I’m interested in the '+a.dataset.item+'.':'';}));
 f.addEventListener('submit',async e=>{
   e.preventDefault();
   const b=f.querySelector('button[type=submit]'),st=document.getElementById('status');
